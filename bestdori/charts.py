@@ -2,7 +2,7 @@
 
 谱面相关操作'''
 from json import dumps, loads
-from typing import Any, Dict, List, Literal
+from typing import Any, Dict, List, Literal, Optional
 
 from httpx import Response
 
@@ -97,13 +97,13 @@ class Chart(List[NoteType]):
         normalized_chart.sort(key=lambda x: x.beat)
         # 处理可能出现的 BPM 错位
         if not isinstance(normalized_chart[0], BPM):
-            offset: float = -1.0 # 记录 offset 修正
+            offset: Optional[float] = None # 记录 offset 修正
             # 第一位不是 BPM，找寻真正的 BPM 线
             for note in normalized_chart:
                 if isinstance(note, BPM):
                     offset = note.beat
                     break
-            if offset < 0: # 没有找到 BPM
+            if offset is None: # 没有找到 BPM
                 raise ValueError('谱面内未找到 BPM 线。')
             # 对谱面节拍进行修正
             for note in normalized_chart:
@@ -117,8 +117,6 @@ class Chart(List[NoteType]):
                 else:
                     if note.beat < 0:
                         note.beat = 0
-                    else:
-                        break
         
         # 处理可能出现的不合法滑条节点
         for note in normalized_chart:
