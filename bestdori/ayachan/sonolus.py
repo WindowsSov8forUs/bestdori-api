@@ -128,7 +128,7 @@ def levels_get(uid: int) -> Chart:
         Chart: 谱面
     '''
     response = Api(API['levels']['get'].format(uid=uid)).get()
-    return Chart.standardize(response.json())
+    return Chart.from_python(response.json())
 
 # 异步 Sonolus 测试服谱面获取
 async def levels_get_async(uid: int) -> Chart:
@@ -141,7 +141,7 @@ async def levels_get_async(uid: int) -> Chart:
         Chart: 谱面
     '''
     response = await Api(API['levels']['get'].format(uid=uid)).aget()
-    return Chart.standardize(response.json())
+    return Chart.from_python(response.json())
 
 # Sonolus 测试服谱面信息获取
 def levels(uid: int) -> 'Level':
