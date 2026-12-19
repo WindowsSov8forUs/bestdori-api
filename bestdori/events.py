@@ -234,7 +234,7 @@ class Event:
 
     # 活动标题
     @property
-    def __name__(self) -> PerServerType[str]:
+    def __name__(self) -> 'PerServerType[str]':
         '''活动标题'''
         return self.info['eventName']
     

@@ -78,7 +78,7 @@ class MiracleTicketExchange:
     
     # 自选券标题
     @property
-    def __name__(self) -> PerServerType[str]:
+    def __name__(self) -> 'PerServerType[str]':
         '''自选券标题'''
         return self.info['name']
     

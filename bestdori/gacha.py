@@ -159,7 +159,7 @@ class Gacha:
     
     # 招募标题
     @property
-    def __name__(self) -> PerServerType[str]:
+    def __name__(self) -> 'PerServerType[str]':
         '''招募标题'''
         return self.info['gachaName']
     

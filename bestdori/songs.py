@@ -302,7 +302,7 @@ class Song:
             raise NoDataException('song server')
     
     @property
-    def __name__(self) -> PerServerType[str]:
+    def __name__(self) -> 'PerServerType[str]':
         return self.info['musicTitle']
     
     # 获取歌曲封面
