@@ -112,7 +112,7 @@ class Mission:
 
     # 任务标题
     @property
-    def __name__(self) -> PerServerType[str]:
+    def __name__(self) -> 'PerServerType[str]':
         '''任务标题'''
         return self.info['title']
     

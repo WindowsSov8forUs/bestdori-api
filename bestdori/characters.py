@@ -213,7 +213,7 @@ class Character:
 
     # 角色名称
     @property
-    def __name__(self) -> PerServerType[str]:
+    def __name__(self) -> 'PerServerType[str]':
         '''角色名称'''
         return self.info['characterName']
     

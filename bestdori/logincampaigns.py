@@ -141,7 +141,7 @@ class LoginCampaign:
 
     # 奖励标题
     @property
-    def __name__(self) -> PerServerType[str]:
+    def __name__(self) -> 'PerServerType[str]':
         '''登录奖励标题'''
         return self.info['caption']
     

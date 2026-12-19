@@ -175,7 +175,7 @@ class Costume:
     
     # 服装标题
     @property
-    def __name__(self) -> PerServerType[str]:
+    def __name__(self) -> 'PerServerType[str]':
         '''服装标题'''
         return self.info['description']
     

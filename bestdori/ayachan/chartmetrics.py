@@ -18,7 +18,7 @@ API = get_api('ayachan.api')
 # BanG Dream 谱面分析
 def chart_metrics_bandori(
     chart_id: int,
-    diff_str: DifficultyName,
+    diff_str: 'DifficultyName',
 ) -> 'ChartMetrics':
     '''BanG Dream 谱面分析
 
@@ -36,7 +36,7 @@ def chart_metrics_bandori(
 # 异步 BanG Dream 谱面分析
 async def chart_metrics_bandori_async(
     chart_id: int,
-    diff_str: DifficultyName,
+    diff_str: 'DifficultyName',
 ) -> 'ChartMetrics':
     '''BanG Dream 谱面分析
 
