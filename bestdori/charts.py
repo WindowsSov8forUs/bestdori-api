@@ -220,7 +220,7 @@ class Chart(List[Note]):
                     stats.notes += 1
         
         # 处理收尾 BPM 时长
-        if prev_bpm != 0.0 and prev_beat != 0.0:
+        if prev_bpm != 0.0:
             duration = (notes[-1].beat - prev_beat) * 60.0 / abs(prev_bpm)
             _handle_bpm_duration(duration, prev_bpm, bpm_duration_stack)
             if duration > 0.0 and prev_bpm > 0.0 and prev_bpm not in bpms:
