@@ -15,7 +15,7 @@ setup(
     include_package_data=True,
     packages=find_packages(),
     package_data={
-        "bestdori": ["data/api/*.json", "data/api/bestdori/*.json"]
+        "bestdori": ["data/api/*.json", "data/api/bestdori/*.json", "data/api/ayachan/*.json"]
     },
     license='MIT',
     classifiers=[
