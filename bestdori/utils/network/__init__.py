@@ -179,19 +179,27 @@ class Api:
         try:
             response.raise_for_status()
         except Exception as e:
+            # 错误响应不一定是 JSON 对象，不是时直接抛出原状态码错误
+            try:
+                response_data = response.json()
+            except ValueError:
+                response_data = None
+            if not isinstance(response_data, dict):
+                raise
+
             # 对于 Ayachan 的 400/500 响应码抛出特殊的异常
             if PREFIX['ayachan'] in self.url and response.status_code in (400, 500):
-                response_data: Dict[str, Any] = response.json()
                 raise AyachanResponseError(response_data.get('error', 'None'))
             
             # 对于 Sonolus 的非 200 响应码抛出特殊的异常
             elif PREFIX['sonolus'] in self.url and response.status_code != 200:
-                response_data: Dict[str, Any] = response.json()
                 raise SonolusException(
                     f"code: {response_data.get('code', None)}, "
                     f"description: {response_data.get('description', None)}, "
                     f"detail: {response_data.get('detail', None)}"
                 )
+            else:
+                raise
         
         content_type = response.headers.get('Content-Type', None)
         if not content_type:
