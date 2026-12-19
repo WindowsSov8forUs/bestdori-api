@@ -192,6 +192,8 @@ class Api:
                     f"description: {response_data.get('description', None)}, "
                     f"detail: {response_data.get('detail', None)}"
                 )
+            else:
+                raise
         
         content_type = response.headers.get('Content-Type', None)
         if not content_type:
